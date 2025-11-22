@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartCourt Login - AI-Powered Racket Sports Platform</title>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated Background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(168, 85, 247, 0.15) 0%, transparent 50%);
+    animation: float 20s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+}
+
+/* Floating Particles */
+.particle {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: rgba(99, 102, 241, 0.6);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: rise linear infinite;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) scale(1);
+        opacity: 0;
+    }
+}
+
+.particle:nth-child(1) { left: 10%; animation-duration: 15s; animation-delay: 0s; }
+.particle:nth-child(2) { left: 25%; animation-duration: 12s; animation-delay: 2s; }
+.particle:nth-child(3) { left: 40%; animation-duration: 18s; animation-delay: 4s; }
+.particle:nth-child(4) { left: 60%; animation-duration: 14s; animation-delay: 1s; }
+.particle:nth-child(5) { left: 75%; animation-duration: 16s; animation-delay: 3s; }
+.particle:nth-child(6) { left: 90%; animation-duration: 13s; animation-delay: 5s; }
+
+/* Login Container */
+.login-container {
+    width: 100%;
+    max-width: 480px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    padding: 50px 40px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    animation: slideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    z-index: 10;
+}
+
+@keyframes slideIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(50px) scale(0.95); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0) scale(1); 
+    }
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.logo-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 25px;
+}
+
+.logo {
+    font-size: 80px;
+    filter: drop-shadow(0 0 25px rgba(99, 102, 241, 0.6));
+    animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 25px rgba(99, 102, 241, 0.6)); }
+    50% { transform: scale(1.08); filter: drop-shadow(0 0 35px rgba(99, 102, 241, 0.8)); }
+}
+
+.logo-glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 140px; height: 140px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.4) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { opacity: 0.4; transform: translate(-50%, -50%) scale(1); }
+    to { opacity: 0.8; transform: translate(-50%, -50%) scale(1.3); }
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #a855f7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 15px;
+    font-weight: 400;
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: 28px;
+    position: relative;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    opacity: 0.5;
+    transition: all 0.3s;
+    pointer-events: none;
+}
+
+input {
+    width: 100%;
+    padding: 16px 20px 16px 54px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 15px;
+    transition: all 0.3s;
+    outline: none;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+input:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: #6366f1;
+    box-shadow: 
+        0 0 0 3px rgba(99, 102, 241, 0.2),
+        0 4px 12px rgba(99, 102, 241, 0.15);
+}
+
+input:focus + .input-icon {
+    opacity: 1;
+    color: #6366f1;
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* Password Toggle */
+.password-toggle {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 20px;
+    opacity: 0.5;
+    transition: all 0.3s;
+    user-select: none;
+}
+
+.password-toggle:hover {
+    opacity: 1;
+    color: #6366f1;
+}
+
+/* Remember & Forgot */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    user-select: none;
+}
+
+.remember-me input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+    cursor: pointer;
+}
+
+.forgot-link {
+    color: #a855f7;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.forgot-link:hover {
+    color: #c084fc;
+    text-shadow: 0 0 8px rgba(168, 85, 247, 0.5);
+}
+
+/* Login Button */
+.btn-login {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+}
+
+.btn-login::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.7s;
+}
+
+.btn-login:hover::before {
+    left: 100%;
+}
+
+.btn-login:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 36px rgba(99, 102, 241, 0.6);
+}
+
+.btn-login:active {
+    transform: translateY(-1px);
+}
+
+.btn-login:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Loading Spinner */
+.spinner {
+    display: inline-block;
+    width: 18px; height: 18px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Divider */
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 35px 0;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 13px;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.divider span {
+    padding: 0 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Social Login */
+.social-login {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.social-btn {
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.social-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Register Link */
+.register-link {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+.register-link a {
+    color: #a855f7;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.register-link a:hover {
+    color: #c084fc;
+    text-shadow: 0 0 8px rgba(168, 85, 247, 0.5);
+}
+
+/* Status Messages */
+#status {
+    margin-top: 20px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    animation: slideDown 0.4s ease;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#status.success {
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    color: #86efac;
+}
+
+#status.error {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #fca5a5;
+}
+
+.hidden { display: none; }
+
+/* Responsive Design */
+@media (max-width: 640px) {
+    .login-container {
+        padding: 40px 30px;
+    }
+    
+    h1 {
+        font-size: 28px;
+    }
+    
+    .logo {
+        font-size: 64px;
+    }
+    
+    .social-login {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating Particles -->
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+
+<div class="login-container">
+    <!-- Header -->
+    <div class="header">
+        <div class="logo-container">
+            <div class="logo-glow"></div>
+            <div class="logo">🎾</div>
+        </div>
+        <h1>Welcome Back</h1>
+        <p class="subtitle">Sign in to SmartCourt Platform</p>
+    </div>
+
+    <!-- Login Form -->
+    <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+            <label>Email Address</label>
+            <div class="input-wrapper">
+                <input 
+                    type="email" 
+                    id="email" 
+                    placeholder="Enter your email"
+                    required
+                >
+                <span class="input-icon">📧</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <div class="input-wrapper">
+                <input 
+                    type="password" 
+                    id="password" 
+                    placeholder="Enter your password"
+                    required
+                >
+                <span class="input-icon">🔒</span>
+                <span class="password-toggle" onclick="togglePassword()">👁️</span>
+            </div>
+        </div>
+
+        <div class="form-options">
+            <label class="remember-me">
+                <input type="checkbox" id="remember">
+                <span>Remember me</span>
+            </label>
+            <a href="#" class="forgot-link">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn-login" id="loginBtn">
+            Sign In
+        </button>
+    </form>
+
+    <!-- Divider -->
+    <div class="divider">
+        <span>Or continue with</span>
+    </div>
+
+    <!-- Social Login -->
+    <div class="social-login">
+        <button class="social-btn" onclick="socialLogin('google')">
+            <span>🔍</span> Google
+        </button>
+        <button class="social-btn" onclick="socialLogin('facebook')">
+            <span>📘</span> Facebook
+        </button>
+    </div>
+
+    <!-- Register Link -->
+    <div class="register-link">
+        Don't have an account? <a href="register.html">Create Account</a>
+    </div>
+
+    <!-- Status Message -->
+    <div id="status" class="hidden"></div>
+</div>
+
+<script>
+// Toggle Password Visibility
+function togglePassword() {
+    const passwordInput = document.getElementById('password');
+    const toggleIcon = document.querySelector('.password-toggle');
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.textContent = '🙈';
+    } else {
+        passwordInput.type = 'password';
+        toggleIcon.textContent = '👁️';
+    }
+}
+
+// Show Status Message
+function showStatus(message, type) {
+    const statusDiv = document.getElementById('status');
+    statusDiv.className = type;
+    statusDiv.classList.remove('hidden');
+    statusDiv.innerHTML = message;
+    statusDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// Handle Login
+async function handleLogin(event) {
+    event.preventDefault();
+    
+    const btn = document.getElementById('loginBtn');
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const remember = document.getElementById('remember').checked;
+    
+    // Validation
+    if (!email || !password) {
+        showStatus('❌ Please enter both email and password', 'error');
+        return;
+    }
+    
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        showStatus('❌ Please enter a valid email address', 'error');
+        return;
+    }
+    
+    // Disable button and show loading
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>Signing In...';
+    document.getElementById('status').classList.add('hidden');
+    
+    try {
+        // API Call
+        const response = await fetch('http://127.0.0.1:8000/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                email: email,
+                password: password,
+                remember_me: remember
+            })
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+            // Store token if remember me is checked
+            if (remember && result.access_token) {
+                localStorage.setItem('smartcourt_token', result.access_token);
+                localStorage.setItem('smartcourt_user', JSON.stringify(result.user));
+            } else if (result.access_token) {
+                sessionStorage.setItem('smartcourt_token', result.access_token);
+                sessionStorage.setItem('smartcourt_user', JSON.stringify(result.user));
+            }
+            
+            showStatus(
+                '✅ Login Successful!\n\nWelcome back, ' + result.user.first_name + '!\n\nRedirecting to dashboard...',
+                'success'
+            );
+            
+            // Redirect to dashboard after 1.5 seconds
+            setTimeout(() => {
+                // Redirect based on user role
+                const role = result.user.role;
+                if (role === 'player') {
+                    window.location.href = 'player-dashboard.html';
+                } else if (role === 'club_admin') {
+                    window.location.href = '/dashboard/club-admin';
+                } else if (role === 'organizer') {
+                    window.location.href = '/dashboard/organizer';
+                } else if (role === 'admin') {
+                    window.location.href = '/dashboard/admin';
+                }
+            }, 1500);
+        } else {
+            showStatus(
+                '❌ Login Failed\n\n' + (result.detail || 'Invalid email or password'),
+                'error'
+            );
+        }
+    } catch (error) {
+        showStatus(
+            '❌ Connection Error\n\n' +
+            'Unable to connect to server.\n' +
+            'Please ensure the API is running at http://127.0.0.1:8000\n\n' +
+            'Error: ' + error.message,
+            'error'
+        );
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = 'Sign In';
+    }
+}
+
+// Social Login
+function socialLogin(provider) {
+    showStatus('🔄 ' + provider.charAt(0).toUpperCase() + provider.slice(1) + ' login is coming soon!', 'error');
+}
+
+// Check if user is already logged in
+window.addEventListener('load', () => {
+    const token = localStorage.getItem('smartcourt_token') || sessionStorage.getItem('smartcourt_token');
+    if (token) {
+        const user = JSON.parse(localStorage.getItem('smartcourt_user') || sessionStorage.getItem('smartcourt_user'));
+        if (user) {
+            showStatus('✅ Already logged in as ' + user.first_name, 'success');
+            setTimeout(() => {
+                // Redirect based on role
+                const role = user.role;
+                if (role === 'player') {
+                    window.location.href = 'player-dashboard.html';
+                } else if (role === 'club_admin') {
+                    window.location.href = '/dashboard/club-admin';
+                } else if (role === 'organizer') {
+                    window.location.href = '/dashboard/organizer';
+                } else if (role === 'admin') {
+                    window.location.href = '/dashboard/admin';
+                }
+            }, 1000);
+        }
+    }
+});
+</script>
+
+</body>
+</html>

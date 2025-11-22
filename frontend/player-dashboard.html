@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Player Dashboard - SmartCourt AI Platform</title>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    min-height: 100vh;
+    color: #fff;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 30px 20px;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.logo-section {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo {
+    font-size: 48px;
+    margin-bottom: 10px;
+    animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.brand-name {
+    font-size: 20px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #667eea 0%, #a855f7 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.user-profile {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #a855f7 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+.profile-info h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.profile-info p {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.rating-badge {
+    background: linear-gradient(135deg, #667eea 0%, #a855f7 100%);
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.rating-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.8;
+    margin-bottom: 4px;
+}
+
+.rating-value {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.nav-menu {
+    list-style: none;
+}
+
+.nav-item {
+    margin-bottom: 8px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    border-radius: 12px;
+    transition: all 0.3s;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+
+.nav-link.active {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(168, 85, 247, 0.2) 100%);
+    color: #fff;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.nav-icon {
+    font-size: 20px;
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 280px;
+    padding: 30px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.header h1 {
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 14px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 24px;
+    transition: all 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+.stat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.stat-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.stat-icon {
+    font-size: 24px;
+    opacity: 0.8;
+}
+
+.stat-value {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #667eea 0%, #a855f7 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.stat-change {
+    font-size: 13px;
+    color: #86efac;
+}
+
+.stat-change.negative {
+    color: #fca5a5;
+}
+
+/* AI Insights Section */
+.ai-insights {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.ai-insights::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(transparent, rgba(99, 102, 241, 0.1), transparent 30%);
+    animation: rotate 4s linear infinite;
+}
+
+@keyframes rotate {
+    100% { transform: rotate(360deg); }
+}
+
+.ai-insights-content {
+    position: relative;
+    z-index: 1;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.ai-badge {
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.insight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.insight-card {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.insight-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.insight-icon {
+    font-size: 24px;
+}
+
+.insight-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.insight-content {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6366f1 0%, #a855f7 100%);
+    border-radius: 10px;
+    transition: width 1s ease;
+}
+
+/* Performance Chart */
+.chart-section {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 30px;
+}
+
+.chart-placeholder {
+    width: 100%;
+    height: 300px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 14px;
+}
+
+/* Quick Actions */
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.action-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.action-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-4px);
+    border-color: rgba(99, 102, 241, 0.4);
+}
+
+.action-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.action-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.action-desc {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Recent Matches */
+.matches-section {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.match-item {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s;
+}
+
+.match-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+.match-info {
+    flex: 1;
+}
+
+.match-date {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 8px;
+}
+
+.match-players {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.match-tournament {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.match-result {
+    text-align: right;
+}
+
+.match-score {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.match-status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.match-status.win {
+    background: rgba(34, 197, 94, 0.2);
+    color: #86efac;
+}
+
+.match-status.loss {
+    background: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 240px;
+    }
+    .main-content {
+        margin-left: 240px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+    }
+    .sidebar.open {
+        transform: translateX(0);
+    }
+    .main-content {
+        margin-left: 0;
+    }
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    .header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="logo-section">
+        <div class="logo">🎾</div>
+        <div class="brand-name">SmartCourt</div>
+    </div>
+
+    <div class="user-profile">
+        <div class="profile-header">
+            <div class="avatar">🏆</div>
+            <div class="profile-info">
+                <h3>John Doe</h3>
+                <p>Professional Player</p>
+            </div>
+        </div>
+        <div class="rating-badge">
+            <div class="rating-label">Current Rating</div>
+            <div class="rating-value">1847</div>
+        </div>
+    </div>
+
+    <ul class="nav-menu">
+        <li class="nav-item">
+            <a href="#" class="nav-link active">
+                <span class="nav-icon">📊</span>
+                Dashboard
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <span class="nav-icon">🎯</span>
+                My Matches
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <span class="nav-icon">🏆</span>
+                Tournaments
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <span class="nav-icon">🏢</span>
+                My Clubs
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <span class="nav-icon">👥</span>
+                Find Opponents
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <span class="nav-icon">📅</span>
+                Book Court
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <span class="nav-icon">📈</span>
+                Analytics
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <span class="nav-icon">⚙️</span>
+                Settings
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" onclick="logout()">
+                <span class="nav-icon">🚪</span>
+                Logout
+            </a>
+        </li>
+    </ul>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+    <!-- Header -->
+    <div class="header">
+        <div>
+            <h1>Player Dashboard</h1>
+            <p style="color: rgba(255,255,255,0.6); font-size: 14px; margin-top: 8px;">Welcome back! Here's your performance overview</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-secondary">📊 View Full Stats</button>
+            <button class="btn btn-primary">⚡ Find Match</button>
+        </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title">Total Matches</span>
+                <span class="stat-icon">🎯</span>
+            </div>
+            <div class="stat-value">127</div>
+            <div class="stat-change">↑ 12 this month</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title">Win Rate</span>
+                <span class="stat-icon">🏆</span>
+            </div>
+            <div class="stat-value">68%</div>
+            <div class="stat-change">↑ +5% vs last month</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title">Win Streak</span>
+                <span class="stat-icon">🔥</span>
+            </div>
+            <div class="stat-value">7</div>
+            <div class="stat-change">Current streak</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title">Tournaments</span>
+                <span class="stat-icon">🎖️</span>
+            </div>
+            <div class="stat-value">15</div>
+            <div class="stat-change">3 upcoming</div>
+        </div>
+    </div>
+
+    <!-- AI Insights -->
+    <div class="ai-insights">
+        <div class="ai-insights-content">
+            <div class="section-title">
+                <span>🤖 AI Performance Insights</span>
+                <span class="ai-badge">Powered by AI</span>
+            </div>
+            
+            <div class="insight-grid">
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <span class="insight-icon">📈</span>
+                        <span class="insight-title">Form Analysis</span>
+                    </div>
+                    <div class="insight-content">
+                        Your form score is excellent at 8.7/10. You're playing at peak performance with consistent results.
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 87%"></div>
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <span class="insight-icon">💪</span>
+                        <span class="insight-title">Fatigue Index</span>
+                    </div>
+                    <div class="insight-content">
+                        Low fatigue detected (2.3/10). Your recovery is good. You can play 2-3 more matches this week.
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 23%"></div>
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <span class="insight-icon">🎯</span>
+                        <span class="insight-title">Consistency Score</span>
+                    </div>
+                    <div class="insight-content">
+                        Your consistency is strong at 7.8/10. Performance is stable across different opponents.
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 78%"></div>
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <span class="insight-icon">🔮</span>
+                        <span class="insight-title">Match Prediction</span>
+                    </div>
+                    <div class="insight-content">
+                        Based on your current form, you have a 72% win probability against opponents rated ±100 points.
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 72%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Performance Chart -->
+    <div class="chart-section">
+        <div class="section-title">
+            <span>📊 Rating History</span>
+        </div>
+        <div class="chart-placeholder">
+            📈 Interactive Rating Chart (Glicko-2 Algorithm)
+            <br>Shows rating progression over last 6 months
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="section-title" style="margin-bottom: 20px;">
+        <span>⚡ Quick Actions</span>
+    </div>
+    <div class="quick-actions">
+        <div class="action-card" onclick="alert('Finding match...')">
+            <div class="action-icon">⚔️</div>
+            <div class="action-title">Find Match</div>
+            <div class="action-desc">Get matched with players of similar skill</div>
+        </div>
+
+        <div class="action-card" onclick="alert('Browsing tournaments...')">
+            <div class="action-icon">🏆</div>
+            <div class="action-title">Join Tournament</div>
+            <div class="action-desc">Compete in upcoming events</div>
+        </div>
+
+        <div class="action-card" onclick="alert('Searching clubs...')">
+            <div class="action-icon">🏢</div>
+            <div class="action-title">Join Club</div>
+            <div class="action-desc">Connect with local communities</div>
+        </div>
+
+        <div class="action-card" onclick="alert('Opening booking...')">
+            <div class="action-icon">📅</div>
+            <div class="action-title">Book Court</div>
+            <div class="action-desc">Reserve practice or match time</div>
+        </div>
+    </div>
+
+    <!-- Recent Matches -->
+    <div class="matches-section">
+        <div class="section-title" style="margin-bottom: 20px;">
+            <span>🎯 Recent Matches</span>
+        </div>
+
+        <div class="match-item">
+            <div class="match-info">
+                <div class="match-date">Today, 2:30 PM</div>
+                <div class="match-players">John Doe vs. Mike Wilson</div>
+                <div class="match-tournament">City Championship • Quarter Finals</div>
+            </div>
+            <div class="match-result">
+                <div class="match-score">21-18, 21-19</div>
+                <span class="match-status win">Victory</span>
+            </div>
+        </div>
+
+        <div class="match-item">
+            <div class="match-info">
+                <div class="match-date">Yesterday, 4:00 PM</div>
+                <div class="match-players">John Doe vs. Sarah Chen</div>
+                <div class="match-tournament">Club League • Round 8</div>
+            </div>
+            <div class="match-result">
+                <div class="match-score">21-15, 21-12</div>
+                <span class="match-status win">Victory</span>
+            </div>
+        </div>
+
+        <div class="match-item">
+            <div class="match-info">
+                <div class="match-date">Dec 20, 10:00 AM</div>
+                <div class="match-players">John Doe vs. Alex Turner</div>
+                <div class="match-tournament">Regional Open • Semi Finals</div>
+            </div>
+            <div class="match-result">
+                <div class="match-score">19-21, 18-21</div>
+                <span class="match-status loss">Defeat</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Simulate real-time data updates
+function updateStats() {
+    // In production, this would fetch from API
+    console.log('Stats updated');
+}
+
+// Initialize dashboard
+document.addEventListener('DOMContentLoaded', () => {
+    // Animate progress bars
+    setTimeout(() => {
+        document.querySelectorAll('.progress-fill').forEach(bar => {
+            bar.style.width = bar.style.width;
+        });
+    }, 100);
+    
+    // Update stats every 30 seconds
+    setInterval(updateStats, 30000);
+});
+
+// Mobile menu toggle
+function toggleMenu() {
+    document.querySelector('.sidebar').classList.toggle('open');
+}
+
+function logout() {
+    // Clear stored user and token
+    localStorage.removeItem('smartcourt_token');
+    localStorage.removeItem('smartcourt_user');
+    sessionStorage.removeItem('smartcourt_token');
+    sessionStorage.removeItem('smartcourt_user');
+
+    // Redirect to login page
+    window.location.href = 'login.html';
+}
+
+// Prevent access if no valid token
+window.addEventListener('DOMContentLoaded', () => {
+    const token =
+        localStorage.getItem('smartcourt_token') ||
+        sessionStorage.getItem('smartcourt_token');
+
+    if (!token) {
+        // Not logged in → redirect
+        window.location.href = 'login.html';
+        return;
+    }
+
+    // Optionally load user info
+    const user = JSON.parse(
+        localStorage.getItem('smartcourt_user') ||
+        sessionStorage.getItem('smartcourt_user')
+    );
+
+    if (user) {
+        // Populate UI with real user data
+        document.querySelector('.profile-info h3').textContent =
+            user.first_name + ' ' + user.last_name;
+
+        document.querySelector('.rating-value').textContent =
+            user.player_rating || '1000';
+    }
+});
+</script>
+
+</body>
+</html>

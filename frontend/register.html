@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartCourt Registration - AI-Powered Racket Sports Platform</title>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    min-height: 100vh;
+    padding: 30px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Animated background particles */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(168, 85, 247, 0.1) 0%, transparent 50%);
+    animation: float 20s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    padding: 45px 40px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Header Section */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo-container {
+    display: inline-block;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.logo {
+    font-size: 72px;
+    filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.5));
+    animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.logo-glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+}
+
+h1 {
+    color: #fff;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #667eea 0%, #a855f7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 15px;
+    font-weight: 400;
+}
+
+/* Role Selector */
+.role-selector {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 35px;
+}
+
+.role-card {
+    padding: 24px 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.role-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: conic-gradient(
+        transparent, 
+        rgba(99, 102, 241, 0.3), 
+        transparent 30%
+    );
+    animation: rotate 4s linear infinite;
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.role-card:hover::before,
+.role-card.active::before {
+    opacity: 1;
+}
+
+@keyframes rotate {
+    100% { transform: rotate(360deg); }
+}
+
+.role-card::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    background: rgba(15, 12, 41, 0.95);
+    border-radius: 14px;
+    z-index: 1;
+}
+
+.role-card-content {
+    position: relative;
+    z-index: 2;
+}
+
+.role-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(99, 102, 241, 0.5);
+    box-shadow: 0 12px 40px rgba(99, 102, 241, 0.3);
+}
+
+.role-card.active {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(168, 85, 247, 0.2) 100%);
+    border-color: #6366f1;
+    box-shadow: 
+        0 8px 32px rgba(99, 102, 241, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.role-icon {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 12px;
+    filter: grayscale(0.5);
+    transition: all 0.3s;
+}
+
+.role-card.active .role-icon {
+    filter: grayscale(0) drop-shadow(0 0 12px rgba(99, 102, 241, 0.6));
+    transform: scale(1.1);
+}
+
+.role-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.6);
+    transition: color 0.3s;
+}
+
+.role-card.active .role-label {
+    color: #fff;
+}
+
+/* Form Sections */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.required::after {
+    content: ' *';
+    color: #f87171;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 15px;
+    transition: all 0.3s;
+    outline: none;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+input:focus, select:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: #6366f1;
+    box-shadow: 
+        0 0 0 3px rgba(99, 102, 241, 0.2),
+        0 4px 12px rgba(99, 102, 241, 0.1);
+}
+
+select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23fff' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+}
+
+select option {
+    background: #1a1a2e;
+    color: #fff;
+}
+
+/* Section Headers */
+.section-header {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(168, 85, 247, 0.15) 100%);
+    padding: 20px 24px;
+    border-radius: 14px;
+    border-left: 4px solid #6366f1;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.section-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.section-title::before {
+    content: '◆';
+    color: #6366f1;
+    font-size: 18px;
+}
+
+/* Role-Specific Sections */
+.role-section {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.role-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Button */
+.btn-submit {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+    margin-top: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+}
+
+.btn-submit::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.7s;
+}
+
+.btn-submit:hover::before {
+    left: 100%;
+}
+
+.btn-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 36px rgba(99, 102, 241, 0.6);
+}
+
+.btn-submit:active {
+    transform: translateY(-1px);
+}
+
+.btn-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Loading Spinner */
+.spinner {
+    display: inline-block;
+    width: 18px; height: 18px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.login-link {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+.login-link a {
+    color: #a855f7;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.login-link a:hover {
+    color: #c084fc;
+    text-shadow: 0 0 8px rgba(168, 85, 247, 0.5);
+}
+
+/* Status Messages */
+#status {
+    margin-top: 25px;
+    padding: 18px 22px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    animation: slideDown 0.4s ease;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#status.success {
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    color: #86efac;
+}
+
+#status.error {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #fca5a5;
+}
+
+.hidden { display: none; }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container { padding: 35px 25px; }
+    h1 { font-size: 26px; }
+    .logo { font-size: 56px; }
+    .role-selector { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+    body { padding: 20px 10px; }
+    .container { padding: 30px 20px; }
+    h1 { font-size: 24px; }
+    .subtitle { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <div class="logo-container">
+            <div class="logo-glow"></div>
+            <div class="logo">🎾</div>
+        </div>
+        <h1>SmartCourt Registration</h1>
+        <p class="subtitle">AI-Powered Racket Sports Management System</p>
+    </div>
+
+    <!-- Role Selector -->
+    <div class="role-selector">
+        <div class="role-card active" onclick="selectRole('player')">
+            <div class="role-card-content">
+                <span class="role-icon">👤</span>
+                <div class="role-label">Player</div>
+            </div>
+        </div>
+        <div class="role-card" onclick="selectRole('club_admin')">
+            <div class="role-card-content">
+                <span class="role-icon">🏢</span>
+                <div class="role-label">Club Admin</div>
+            </div>
+        </div>
+        <div class="role-card" onclick="selectRole('organizer')">
+            <div class="role-card-content">
+                <span class="role-icon">🏆</span>
+                <div class="role-label">Organizer</div>
+            </div>
+        </div>
+    </div>
+
+    <input type="hidden" id="role" value="player">
+
+    <!-- Core User Attributes Section -->
+    <div class="section-header">
+        <div class="section-title">Core Account Information</div>
+    </div>
+
+    <div class="form-grid">
+        <div class="form-group">
+            <label class="required">First Name</label>
+            <input id="first_name" type="text" placeholder="Enter first name">
+        </div>
+        <div class="form-group">
+            <label class="required">Last Name</label>
+            <input id="last_name" type="text" placeholder="Enter last name">
+        </div>
+    </div>
+
+    <div class="form-grid">
+        <div class="form-group">
+            <label class="required">Gender</label>
+            <select id="gender">
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="required">Birthdate</label>
+            <input id="birthdate" type="date">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="required">Phone Number</label>
+        <input id="phone_number" type="tel" placeholder="+63 912 345 6789">
+    </div>
+
+    <div class="form-group">
+        <label>Address / City / Province</label>
+        <input id="address" type="text" placeholder="Enter your location">
+    </div>
+
+    <div class="form-grid">
+        <div class="form-group">
+            <label class="required">Email Address</label>
+            <input id="email" type="email" placeholder="your.email@example.com">
+        </div>
+        <div class="form-group">
+            <label class="required">Password</label>
+            <input id="password" type="password" placeholder="Create strong password">
+        </div>
+    </div>
+
+    <!-- Player-Specific Section -->
+    <div id="playerSection" class="role-section active">
+        <div class="section-header">
+            <div class="section-title">Player Profile</div>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label class="required">Preferred Sport</label>
+                <select id="preferred_sport">
+                    <option value="">Select Sport</option>
+                    <option value="Tennis">Tennis</option>
+                    <option value="Badminton">Badminton</option>
+                    <option value="Pickleball">Pickleball</option>
+                    <option value="Table Tennis">Table Tennis</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="required">Dominant Hand</label>
+                <select id="dominant_hand">
+                    <option value="">Select Hand</option>
+                    <option value="Left">Left</option>
+                    <option value="Right">Right</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Play Style</label>
+            <select id="play_style">
+                <option value="">Select Play Style</option>
+                <option value="Offensive">Offensive</option>
+                <option value="Defensive">Defensive</option>
+                <option value="All-around">All-around</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Club Admin Section -->
+    <div id="clubAdminSection" class="role-section">
+        <div class="section-header">
+            <div class="section-title">Club Administrator Details</div>
+        </div>
+
+        <div class="form-group">
+            <label class="required">Organization/Club Name</label>
+            <input id="organization_name" type="text" placeholder="Enter club or organization name">
+        </div>
+
+        <div class="form-group">
+            <label>Certification Level</label>
+            <select id="certification_level">
+                <option value="">Select Level</option>
+                <option value="Bronze">Bronze</option>
+                <option value="Silver">Silver</option>
+                <option value="Gold">Gold</option>
+                <option value="Platinum">Platinum</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Organizer Section -->
+    <div id="organizerSection" class="role-section">
+        <div class="section-header">
+            <div class="section-title">Tournament Organizer Details</div>
+        </div>
+
+        <div class="form-group">
+            <label class="required">Organization Name</label>
+            <input id="org_organization_name" type="text" placeholder="Enter organization name">
+        </div>
+
+        <div class="form-group">
+            <label>Organizer Certification Level</label>
+            <select id="org_certification_level">
+                <option value="">Select Level</option>
+                <option value="Regional">Regional</option>
+                <option value="National">National</option>
+                <option value="International">International</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Submit Button -->
+    <button class="btn-submit" id="submitBtn" onclick="registerUser()">
+        Create Account
+    </button>
+
+    <!-- login Button -->
+    <div class="login-link">
+        Already have an account? <a href="login.html">Login</a>
+    </div>
+
+    <!-- Status Message -->
+    <div id="status" class="hidden"></div>
+</div>
+
+<script>
+let selectedRole = 'player';
+
+// Role Selection
+function selectRole(role) {
+    selectedRole = role;
+    document.getElementById('role').value = role;
+    
+    // Update UI
+    document.querySelectorAll('.role-card').forEach(card => {
+        card.classList.remove('active');
+    });
+    event.target.closest('.role-card').classList.add('active');
+    
+    // Show/Hide Role Sections
+    document.getElementById('playerSection').classList.remove('active');
+    document.getElementById('clubAdminSection').classList.remove('active');
+    document.getElementById('organizerSection').classList.remove('active');
+    
+    if (role === 'player') {
+        document.getElementById('playerSection').classList.add('active');
+    } else if (role === 'club_admin') {
+        document.getElementById('clubAdminSection').classList.add('active');
+    } else if (role === 'organizer') {
+        document.getElementById('organizerSection').classList.add('active');
+    }
+}
+
+// Validation Functions
+function validateEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function validatePhone(phone) {
+    const cleaned = phone.replace(/\D/g, '');
+    return cleaned.length >= 10;
+}
+
+function showStatus(message, type) {
+    const statusDiv = document.getElementById('status');
+    statusDiv.className = type;
+    statusDiv.classList.remove('hidden');
+    statusDiv.innerText = message;
+    statusDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// Register User Function
+async function registerUser() {
+    const btn = document.getElementById('submitBtn');
+    
+    // Get Core User Attributes
+    const firstName = document.getElementById('first_name').value.trim();
+    const lastName = document.getElementById('last_name').value.trim();
+    const gender = document.getElementById('gender').value;
+    const birthdate = document.getElementById('birthdate').value;
+    const phoneNumber = document.getElementById('phone_number').value.trim();
+    const address = document.getElementById('address').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    
+    // Validation: Core Fields
+    if (!firstName || !lastName || !gender || !birthdate || !phoneNumber || !email || !password) {
+        showStatus('❌ Please fill in all required fields marked with *', 'error');
+        return;
+    }
+    
+    if (!validateEmail(email)) {
+        showStatus('❌ Please enter a valid email address', 'error');
+        return;
+    }
+    
+    if (!validatePhone(phoneNumber)) {
+        showStatus('❌ Please enter a valid phone number (at least 10 digits)', 'error');
+        return;
+    }
+    
+    if (password.length < 8) {
+        showStatus('❌ Password must be at least 8 characters long', 'error');
+        return;
+    }
+    
+    // Build Core User Payload
+    let userPayload = {
+        email: email,
+        password: password,
+        role: selectedRole,
+        first_name: firstName,
+        last_name: lastName,
+        gender: gender,
+        birthdate: birthdate,
+        phone_number: phoneNumber,
+        address: address
+    };
+    
+    // Build Role-Specific Payload
+    let rolePayload = {};
+    
+    if (selectedRole === 'player') {
+        const preferredSport = document.getElementById('preferred_sport').value;
+        const dominantHand = document.getElementById('dominant_hand').value;
+        const playStyle = document.getElementById('play_style').value;
+        
+        if (!preferredSport || !dominantHand) {
+            showStatus('❌ Please complete all required player fields', 'error');
+            return;
+        }
+        
+        rolePayload = {
+            preferred_racket_sport: preferredSport,
+            dominant_hand: dominantHand,
+            play_style: playStyle || 'All-around',
+            player_rating: 1000.00,
+            rating_deviation: 350.0,
+            volatility: 0.06,
+            match_history_count: 0,
+            win_count: 0,
+            loss_count: 0,
+            current_win_streak: 0,
+            fatigue_index: 0.0
+        };
+    } 
+    else if (selectedRole === 'club_admin') {
+        const orgName = document.getElementById('organization_name').value.trim();
+        const certLevel = document.getElementById('certification_level').value;
+        
+        if (!orgName) {
+            showStatus('❌ Please enter organization/club name', 'error');
+            return;
+        }
+        
+        rolePayload = {
+            organization_name: orgName,
+            certification_level: certLevel || 'Bronze',
+            club_role: 'Owner',
+            can_manage_courts: true,
+            can_manage_bookings: true,
+            can_manage_members: true,
+            club_dashboard_access_level: 'Full',
+            assigned_court_ids: []
+    };
+
+    } 
+    else if (selectedRole === 'organizer') {
+        const orgName = document.getElementById('org_organization_name').value.trim();
+        const certLevel = document.getElementById('org_certification_level').value;
+        
+        if (!orgName) {
+            showStatus('❌ Please enter organization name', 'error');
+            return;
+        }
+        
+        rolePayload = {
+            organization_name: orgName,
+            tournaments_created_count: 0,
+            organizer_certification_level: certLevel || 'Regional',
+            announcement_privilege: true
+        };
+    }
+    
+    // Combine Payloads
+    const finalPayload = {
+        user: userPayload,
+        role_data: rolePayload
+    };
+    
+    // Disable button and show loading
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>Creating Account...';
+    document.getElementById('status').classList.add('hidden');
+    
+    try {
+        const response = await fetch('http://127.0.0.1:8000/auth/register_full', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(finalPayload)
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+            showStatus(
+                '✅ Account Created Successfully!\n\n' +
+                'Welcome to SmartCourt AI-Powered Platform!\n\n' +
+                'Role: ' + selectedRole.toUpperCase() + '\n' +
+                'Email: ' + email,
+                'success'
+            );
+            
+            setTimeout(() => {
+                if (confirm('Registration successful! Create another account?')) {
+                    location.reload();
+                }
+            }, 2500);
+        } else {
+            showStatus(
+                '❌ Registration Failed\n\n' + 
+                (result.detail || JSON.stringify(result, null, 2)),
+                'error'
+            );
+        }
+    } catch (error) {
+        showStatus(
+            '❌ Connection Error\n\n' +
+            'Unable to connect to server.\n' +
+            'Please ensure the API is running at http://127.0.0.1:8000\n\n' +
+            'Error: ' + error.message,
+            'error'
+        );
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = 'Create Account';
+    }
+}
+
+// Set max date for birthdate (18 years ago)
+const today = new Date();
+const maxDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+document.getElementById('birthdate').max = maxDate.toISOString().split('T')[0];
+</script>
+
+</body>
+</html>
